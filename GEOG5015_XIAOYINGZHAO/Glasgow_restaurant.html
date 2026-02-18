@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>GEOG5015_xiaoyingzhao</title>
+    <link rel='stylesheet' href='https://api.tiles.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.css'><link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="map"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-avatar" aria-hidden="true">🍴</div>
+    <div class="sb-title">
+      <div class="sb-name">Glasgow Restaurants</div>
+      <div class="sb-sub">Hover & click to explore</div>
+    </div>
+    <button class="sb-collapse" id="collapseBtn" title="Collapse">❮</button>
+  </div>
+
+  <nav class="sb-nav">
+    <button class="nav-item is-active" data-panel="panelSearch">
+      <span class="nav-ico">🔎</span><span class="nav-txt">Search</span>
+    </button>
+    <button class="nav-item" data-panel="panelFilter">
+      <span class="nav-ico">🧰</span><span class="nav-txt">Selection</span>
+    </button>
+    <button class="nav-item" data-panel="panelLayers">
+      <span class="nav-ico">🗺️</span><span class="nav-txt">Layers</span>
+    </button>
+    <button class="nav-item" data-panel="panelHelp">
+      <span class="nav-ico">📖</span><span class="nav-txt">Instruction</span>
+    </button>
+  </nav>
+
+  <div class="sb-content">
+    <section class="panel is-show" id="panelSearch">
+      <h2 class="panel-title">Search</h2>
+      <p class="panel-desc">
+      </p>
+
+      <div class="search-row">
+        <input id="searchBox" type="text" placeholder="Type a restaurant name..." />
+        <button id="searchBtn" class="btn-primary">Go</button>
+      </div>
+      <p id="searchMsg" class="msg"></p>
+
+      <div class="stats">
+        <div class="chip" id="chipType">Type: All</div>
+        <div class="chip" id="chipCount">Showing: 0</div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelFilter">
+      <h2 class="panel-title">Selection</h2>
+      <p class="panel-desc"></p>
+
+      <div class="radio-list">
+        <label class="radio-card">
+          <input type="radio" name="bizType" value="ALL" checked />
+          <span class="radio-ui"></span>
+          <span class="radio-text">
+            <span class="radio-main">All</span>
+            <span class="radio-sub">Restaurant + Takeaway</span>
+          </span>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="bizType" value="Restaurant/Cafe/Canteen" />
+          <span class="radio-ui"></span>
+          <span class="radio-text">
+            <span class="radio-main">Restaurant / Cafe</span>
+            <span class="radio-sub">Restaurant/Cafe/Canteen</span>
+          </span>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="bizType" value="Takeaway/sandwich shop" />
+          <span class="radio-ui"></span>
+          <span class="radio-text">
+            <span class="radio-main">Takeaway / Sandwich</span>
+            <span class="radio-sub">Takeaway/sandwich shop</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" id="panelLayers">
+      <h2 class="panel-title">Layers</h2>
+
+      <label class="switch">
+        <input type="checkbox" id="toggleStations" checked />
+        <span class="slider"></span>
+        <span class="switch-text">Show subway stations</span>
+      </label>
+
+      <label class="switch">
+        <input type="checkbox" id="toggleLine" checked />
+        <span class="slider"></span>
+        <span class="switch-text">Show nearest station + line</span>
+      </label>
+    </section>
+
+    <section class="panel" id="panelHelp">
+      <h2 class="panel-title">Instruction</h2>
+      <ol class="help-list">
+        <li>Hover a restaurant to see details (highlighted)</li>
+        <li>Click a restaurant to compute nearest subway station + distance</li>
+        <li>Click a subway station (rocket) to show station name</li>
+        <li>Use Selection to filter categories</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="sb-footer">
+    <span class="dot"></span><span>Mapbox + OSM</span>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    const navItems = document.querySelectorAll(".nav-item");
+    const panels = document.querySelectorAll(".panel");
+    const sidebar = document.getElementById("sidebar");
+    const collapseBtn = document.getElementById("collapseBtn");
+
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navItems.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const id = btn.getAttribute("data-panel");
+        panels.forEach((p) => p.classList.toggle("is-show", p.id === id));
+      });
+    });
+
+    collapseBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("is-collapsed");
+      collapseBtn.textContent = sidebar.classList.contains("is-collapsed") ? "❯" : "❮";
+    });
+  })();
+</script>
+    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
